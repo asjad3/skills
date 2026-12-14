@@ -57,7 +57,7 @@ breaks), the agreed `voice` or `voice_id`, `speed` and settings, and the chosen 
 "Getting the files into the project").
 
 A take that is too long for its slot is re-recorded with a tighter script or a slightly higher `speed`
-(one retry, inside what was agreed); never speed up or stretch the audio file afterwards.
+(one retry, only after the user says yes to its cost); never speed up or stretch the audio file afterwards.
 
 ## 4. Process and save
 

@@ -47,7 +47,7 @@ nothing before a yes.
 2. After the yes, `generate_video` with that frame's `mediaUrl` as `image_url` (an ImagineArt URL; upload a
    project image with `create_upload_link` first). Save the clip (see "Getting the files into the
    project") and check its duration and size with `ffprobe`.
-3. A clip with a cut, a flash or a jump gets one retry with a calmer prompt, inside what was agreed. A clip
+3. A clip with a cut, a flash or a jump gets one retry with a calmer prompt, only after the user says yes to its cost. A clip
    that is right but off-colour is graded in `ffmpeg`, not regenerated.
 
 ## 4. Loop, encode and wire

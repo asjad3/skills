@@ -47,7 +47,7 @@ Ask: "Make these N sounds now?" Generate nothing before a yes.
 
 One `generate_sound_effect` call per row with its `prompt`, `duration` and `loop`, and the chosen `org_id`. Save each
 result (see "Getting the files into the project"). A sound that comes out wrong (music in it, the wrong
-thing) gets one retry with a sharper prompt, inside what was agreed.
+thing) gets one retry with a sharper prompt, only after the user says yes to its cost.
 
 ## 4. Process and save
 

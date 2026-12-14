@@ -48,7 +48,7 @@ Ask: "Make these N images now?" Generate nothing before a yes.
 
 One `generate_image_batch` call with every prompt (hero options included), the model unset unless the user
 names one. Look at all results together: same light, same palette, same level of detail. An image that
-breaks the set gets one retry with a corrected prompt, inside what was agreed. If a prompt fails twice,
+breaks the set gets one retry with a corrected prompt, only after the user says yes to its cost. If a prompt fails twice,
 change the wording or the model and say so; never fall back to stock photos or a CSS gradient silently.
 
 ## 4. Save, convert and wire

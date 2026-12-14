@@ -9,6 +9,7 @@ on:
       - ".cursor-plugin/**"
       - ".mcp.json"
       - "mcp.json"
+      - "antigravity/**"
       - "VERSION"
       - "setup"
       - "scripts/**"
@@ -22,6 +23,7 @@ on:
       - ".cursor-plugin/**"
       - ".mcp.json"
       - "mcp.json"
+      - "antigravity/**"
       - "VERSION"
       - "setup"
       - "scripts/**"
@@ -198,3 +200,14 @@ jobs:
           set -euo pipefail
           bash -n setup
           bash -n scripts/update-check.sh
+
+      - name: Check the Antigravity bundle matches skills/
+        run: |
+          set -euo pipefail
+          python3 -m json.tool antigravity/plugin.json > /dev/null
+          python3 -m json.tool antigravity/mcp_config.json > /dev/null
+          for skill_dir in antigravity/skills/*/; do
+            name=$(basename "$skill_dir")
+            diff -r "$skill_dir" "skills/$name" > /dev/null || { echo "::error::antigravity/skills/$name differs from skills/$name; copy it over"; exit 1; }
+          done
+          echo "✓ Antigravity bundle matches skills/"
