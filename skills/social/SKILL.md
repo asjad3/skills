@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: social
 description: |
   Make one piece of organic social content with ImagineArt: a post with caption and image, a carousel, or a reel, TikTok or Short with script, clips, music and captions. Use when: "make a post", "make a carousel", "turn this into a reel", "TikTok", "YouTube Short", "why do viewers drop off". NOT for: a content plan or calendar (use social-plan), paid ads (use ads-create), a talking avatar (use make-asset), or a remix of a reference video (use sabre).

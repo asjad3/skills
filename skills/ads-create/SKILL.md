@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: ads-create
 description: |
   Create ads with ImagineArt: concepts, hooks, scripts and copy for every field, then finished video ads with a presenter and static ads; a product shot set from one photo; or which ads win and variants of the winner. Use when: "make ads for this product", "UGC ad", "ad copy", "product shots", "packshots", "more like this winning ad". NOT for: budgets, tests or an account audit (use ads-strategy), or a single product or food photo (use make-asset).

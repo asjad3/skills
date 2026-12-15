@@ -1,8 +1,8 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: game-sprites
 description: |
-  Make game art with ImagineArt that stays consistent: a character sheet first, then poses, animation frames packed into sprite sheets, items and seamless tiles, all in one locked style and saved into the game project with engine-ready names. Use when: "sprites for my game", "character sprite sheet", "walk cycle", "idle animation", "tileset", "seamless texture", "game items". NOT for: a film or comic with recurring characters (use story), an app icon (use app-icons), game sound (use sfx or voiceover).
+  Make game art with ImagineArt that stays consistent: a character sheet first, then poses, animation frames packed into sprite sheets, items and seamless tiles, all in one locked style and saved into the game project with engine-ready names. Use when: "sprites for my game", "character sprite sheet", "walk cycle", "idle animation", "tileset", "seamless texture", "game items". NOT for: a film or comic with recurring characters (use story), an app icon (use app-icons), game sound (use sfx or voiceover). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # Game sprites
@@ -13,8 +13,7 @@ for every hand-off; frame counts, sheet layout and fixes are in `references/spri
 
 ## Before anything: the ImagineArt tools
 
-If `generate_image` is not available in this conversation, tell the user to run `npx imagineart` to connect
-ImagineArt, then stop.
+If `generate_image` is not available in this conversation, tell the user to connect ImagineArt: sign in to the ImagineArt plugin's connection (in Antigravity, `/plugin`, expand imagineart, Sign in; in Claude Code, `/mcp`), or install the ImagineArt plugin from their agent's marketplace, then stop.
 
 ## Pick the job from the request
 
@@ -29,7 +28,7 @@ ImagineArt, then stop.
 
 Look before asking: the engine (Godot `project.godot`, Unity `Assets/`, Phaser or a web canvas, Pygame), the
 art folder and its naming, the tile or sprite size already used (16, 32, 64 px), pixel art or not, the
-camera view (side-on, top-down, isometric). An existing sprite is the style reference: upload it.
+camera view (side-on, top-down, isometric). An existing sprite is the style reference: note its path, and propose uploading it in the plan.
 
 Ask once for what is still unknown: the character or item in a sentence, the style if no art exists, and
 the actions needed (default for a character: idle and walk).
@@ -45,7 +44,8 @@ for the rest of the job; never reword it.
 ## 3. Show the plan and the cost, then wait
 
 - The style paragraph, the job, and the list of assets with file names.
-- The generations: the sheet (one image, `count: 2` options), then the poses or items as one
+- The upload, if an existing sprite is the reference: its exact path, sent to the chosen organization.
+- The generations: the sheet (2 options as one `generate_image_batch` with 2 prompts, 2 images), then the poses or items as one
   `generate_image_batch` with the approved sheet as `image_url`; an animation as one `generate_video` clip
   per action from a key pose; tiles as one image each.
 - The cost: the number of images and seconds of video, and the balance from `get_balance`.

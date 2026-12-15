@@ -18,6 +18,6 @@ Install the plugin, then sign in to ImagineArt when Antigravity asks. The plugin
 | `voiceover` | Voice lines from a script, at the right loudness |
 | `sfx` | UI sounds, ambience and game sound effects |
 
-Every skill shows its plan and the credits it will spend, and waits for your yes before generating. A retry is asked for the same way. Tools such as `ffmpeg` are never installed for you: a skill that needs one says so and stops.
+Every skill shows its plan and the credits it will spend, and waits for your yes before generating. A retry is asked for the same way, and so is uploading one of your files: the skill names the file first. Tools such as `ffmpeg` are never installed for you: a skill that needs one says so and stops.
 
 Support: support@imagine.art

@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: explain
 description: |
   Explain anything visually with ImagineArt, with exact labels and checked facts: an infographic, a diagram, slide visuals, a lesson or training module, or a narrated explainer video. Use when: "infographic", "flowchart", "diagram", "visuals for my deck", "training module", "explainer video". NOT for: a social carousel (use social), a film with recurring characters (use story), or music or a voiceover alone (use sound).

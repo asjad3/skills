@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: make-asset
 description: |
   Make one finished asset or edit with ImagineArt from a short request, on a proven recipe: photo edit, restyle, video edit, animated photo, logo, 3D logo reveal, YouTube thumbnail, Instagram post, interior, POV walkthrough, poster or book cover, product or food photo, drone video, giant product, product ad, UGC try-on, jewelry or cooking video, talking avatar. Use when: "edit this photo", "remove the text", "make a logo", "thumbnail for my video", "talking avatar", "make a poster". NOT for: video ads with a presenter or a full product shot set (use ads-create), an app icon set (use app-icons), landing page images saved into a project (use hero-images), store screenshots (use store-screenshots), or a seamless background video loop (use video-loops).

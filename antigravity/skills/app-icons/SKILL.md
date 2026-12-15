@@ -1,8 +1,8 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: app-icons
 description: |
-  Make an app's icon set with ImagineArt: one master icon, then every size a project needs for iOS, Android (adaptive, themed and legacy), Google Play, the web favicon and a PWA manifest, saved into the project with clear names. Use when: "make an app icon", "icon set for my app", "favicon", "PWA icons", "adaptive icon", "replace the placeholder icon". NOT for: a brand logo or brand kit (use brand-kit or make-asset), store screenshots (use store-screenshots), in-app UI icons or game art (use game-sprites).
+  Make an app's icon set with ImagineArt: one master icon, then every size a project needs for iOS, Android (adaptive, themed and legacy), Google Play, the web favicon and a PWA manifest, saved into the project with clear names. Use when: "make an app icon", "icon set for my app", "favicon", "PWA icons", "adaptive icon", "replace the placeholder icon". NOT for: a brand logo or brand kit (use brand-kit or make-asset), store screenshots (use store-screenshots), in-app UI icons or game art (use game-sprites). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # App icons
@@ -13,8 +13,7 @@ hand-off; the sizes, folders and rules per platform are in `references/icon-size
 
 ## Before anything: the ImagineArt tools
 
-If `generate_image` is not available in this conversation, tell the user to run `npx imagineart` to connect
-ImagineArt, then stop.
+If `generate_image` is not available in this conversation, tell the user to connect ImagineArt: sign in to the ImagineArt plugin's connection (in Antigravity, `/plugin`, expand imagineart, Sign in; in Claude Code, `/mcp`), or install the ImagineArt plugin from their agent's marketplace, then stop.
 
 ## Pick the job from the request
 
@@ -46,7 +45,8 @@ One short plan:
   needs transparency, then a model whose `background` list has "transparent"; a model the user names wins;
 - options: 2 masters from one `generate_image_batch` call with the prompt twice (slightly varied);
 - the files it will write, as a short tree;
-- the cost: 2 images, and the balance from `get_balance`.
+- the cost: 2 images, and the balance from `get_balance`; for From a logo smaller than 1024 px, also one
+  `enhance_image` run to bring it up to size.
 
 Ask: "Make 2 master options now?" Generate nothing before a yes.
 
@@ -58,7 +58,8 @@ background colour, the subject inside the middle 60% of the frame, and "no text,
 no rounded corners, no drop shadow, no device frame". Each platform adds its own mask and shadow.
 
 When the user picks an option, save it as `icon-master.png` (see "Getting the files into the project").
-Check it is square and at least 1024 px; if smaller, run `enhance_image` once and say so. Models often draw
+Check it is square and at least 1024 px. If smaller and `enhance_image` was not in the approved plan, ask
+first, with the extra run and the balance from `get_balance`; run it only after a yes. Models often draw
 a rounded tile or a margin anyway: if the corner pixels are not the background colour, crop inward until all
 four corners are, then scale back to 1024 px. Do not regenerate for this.
 

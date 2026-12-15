@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: sabre
 description: |
   Remix a reference video edit with the user or their product as the star: read the reference's cuts, beats, effects and text, plan matching scenes, make them with ImagineArt and cut a finished video on the beat. Use when: "remix this video with me", "make this edit about my brand", "same style as this reel", "recreate this trend". NOT for: a reel from scratch (use social), or animating one photo (use animation).

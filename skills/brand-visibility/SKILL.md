@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: brand-visibility
 description: |
   Measure and improve how ChatGPT, Perplexity, Gemini and Google's AI answers mention a brand: share of voice and citations, then fixes for crawler access, quotable pages and off-site mentions, with visuals made in ImagineArt. Use when: "are we visible in AI answers", "can ChatGPT crawl us", "robots.txt", "llms.txt", "make this page AI-ready", "landing page". NOT for: a voice, palette, logo or guidelines (use brand-kit).

@@ -4,7 +4,7 @@
 
 [![Install in Claude](https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-green.svg)](./VERSION)
+[![Version](https://img.shields.io/badge/version-0.3.0-green.svg)](./VERSION)
 [![Skills](https://img.shields.io/badge/skills-21-blueviolet.svg)](#skills)
 
 ![A pixel-art knight runs through a forest, jumps, swings his sword and collects coins. The knight, his animation frames, the forest layers, the coin and the icon were made with these skills](./assets/demo.gif)

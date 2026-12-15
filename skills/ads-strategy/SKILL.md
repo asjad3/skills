@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: ads-strategy
 description: |
   Plan or audit paid ads from the user's own numbers: targets from margin, budget split, pacing and tests sized before launch, or an account audit of structure, waste, tracking and what to cut. Use when: "help with our ads", "what CPA can we afford", "budget split", "how big should this test be", "audit our ad account", "wasted spend". NOT for: making ads, copy or product shots (use ads-create).

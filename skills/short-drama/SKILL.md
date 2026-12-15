@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: short-drama
 description: |
   Make a vertical short drama series with ImagineArt: a premise engine, a cast of six faces at most, a season arc, and 60 to 90 second 9:16 episodes with a hook and a cliffhanger, shot and captioned with the same cast. Use when: "short drama", "micro drama", "vertical series", "next episode", "trailer or recap for my series". NOT for: a film, one scene or a picture book (use story), a reel (use social), or an ad (use ads-create).

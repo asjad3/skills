@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: social-plan
 description: |
   Plan and review organic social content with ImagineArt: a diagnosis, content pillars, a calendar where every slot has an idea, and week 1 made in ImagineArt; or a review of what performed and a critique of a draft. Use when: "help us with social", "make a content plan", "content calendar", "what should we post", "what worked on our account", "critique this post". NOT for: one post, carousel or reel to make (use social), or ads (use ads-strategy or ads-create).

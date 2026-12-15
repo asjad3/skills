@@ -1,8 +1,8 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: hero-images
 description: |
-  Make the images for a landing page with ImagineArt: a hero, section images and a social preview image that look like one set, saved into the project as optimised files and wired into the code with sizes and alt text. Use when: "hero image for my landing page", "images for these sections", "replace the placeholder images", "og image", "background for the hero". NOT for: a background video (use video-loops), app icons or a favicon (use app-icons), ads or social posts (use ads-create or social), a page's copy or AI-answer visibility (use brand-visibility).
+  Make the images for a landing page with ImagineArt: a hero, section images and a social preview image that look like one set, saved into the project as optimised files and wired into the code with sizes and alt text. Use when: "hero image for my landing page", "images for these sections", "replace the placeholder images", "og image", "background for the hero". NOT for: a background video (use video-loops), app icons or a favicon (use app-icons), ads or social posts (use ads-create or social), a page's copy or AI-answer visibility (use brand-visibility). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # Hero images
@@ -13,8 +13,7 @@ of project is in `references/image-wiring.md`.
 
 ## Before anything: the ImagineArt tools
 
-If `generate_image` is not available in this conversation, tell the user to run `npx imagineart` to connect
-ImagineArt, then stop.
+If `generate_image` is not available in this conversation, tell the user to connect ImagineArt: sign in to the ImagineArt plugin's connection (in Antigravity, `/plugin`, expand imagineart, Sign in; in Claude Code, `/mcp`), or install the ImagineArt plugin from their agent's marketplace, then stop.
 
 ## 1. Read the project, then ask only what is missing
 
@@ -29,7 +28,7 @@ Look before asking:
 
 Then ask once for what is still unknown: which sections get an image (default: the hero plus each
 placeholder), the mood in a few words, and whether a real product photo or screenshot should appear (then
-upload it and pass it as `image_url`).
+name the file in the plan and upload it after the yes, to pass as `image_url`).
 
 ## 2. Show the plan and the cost, then wait
 

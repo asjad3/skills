@@ -1,8 +1,8 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: video-loops
 description: |
-  Make a short seamless video loop for a website hero or app background with ImagineArt: a still in the page's look, animated with slow steady motion, joined end to start on this machine so the loop has no visible jump, then encoded small for desktop and mobile with a poster image and the video tag wired in. Use when: "background video for my hero", "looping video", "seamless loop", "ambient motion behind the headline", "animated background". NOT for: a social reel or ad (use social or ads-create), animating a photo for its own sake (use animation), a film or story (use story).
+  Make a short seamless video loop for a website hero or app background with ImagineArt: a still in the page's look, animated with slow steady motion, joined end to start on this machine so the loop has no visible jump, then encoded small for desktop and mobile with a poster image and the video tag wired in. Use when: "background video for my hero", "looping video", "seamless loop", "ambient motion behind the headline", "animated background". NOT for: a social reel or ad (use social or ads-create), animating a photo for its own sake (use animation), a film or story (use story). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # Video loops
@@ -13,8 +13,7 @@ commands are in `references/loop-encode.md`.
 
 ## Before anything: the ImagineArt tools
 
-If `generate_video` is not available in this conversation, tell the user to run `npx imagineart` to
-connect ImagineArt, then stop.
+If `generate_video` is not available in this conversation, tell the user to connect ImagineArt: sign in to the ImagineArt plugin's connection (in Antigravity, `/plugin`, expand imagineart, Sign in; in Claude Code, `/mcp`), or install the ImagineArt plugin from their agent's marketplace, then stop.
 
 ## 1. Read the project, then ask only what is missing
 
@@ -44,8 +43,8 @@ nothing before a yes.
 ## 3. Generate
 
 1. The start frame with `generate_image` at the clip's aspect ratio; save it and show it.
-2. After the yes, `generate_video` with that frame's `mediaUrl` as `image_url` (an ImagineArt URL; upload a
-   project image with `create_upload_link` first). Save the clip (see "Getting the files into the
+2. After the yes, `generate_video` with that frame's `mediaUrl` as `image_url` (an ImagineArt URL; a
+   project image named in the plan is uploaded with `create_upload_link` first). Save the clip (see "Getting the files into the
    project") and check its duration and size with `ffprobe`.
 3. A clip with a cut, a flash or a jump gets one retry with a calmer prompt, only after the user says yes to its cost. A clip
    that is right but off-colour is graded in `ffmpeg`, not regenerated.

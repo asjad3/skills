@@ -1,8 +1,8 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: voiceover
 description: |
-  Make voiceover from a script with ImagineArt and save it into the project in the format it uses: narration for an app, game or web page, one file per game or UI line, trimmed, loudness-normalised and named so the code can find it. Use when: "voiceover for my app", "record these lines", "voice lines for my game", "narration file", "text to speech for onboarding". NOT for: a soundtrack or song (use sound), a talking avatar video (use make-asset), a narrated explainer video (use explain), sound effects (use sfx).
+  Make voiceover from a script with ImagineArt and save it into the project in the format it uses: narration for an app, game or web page, one file per game or UI line, trimmed, loudness-normalised and named so the code can find it. Use when: "voiceover for my app", "record these lines", "voice lines for my game", "narration file", "text to speech for onboarding". NOT for: a soundtrack or song (use sound), a talking avatar video (use make-asset), a narrated explainer video (use explain), sound effects (use sfx). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # Voiceover
@@ -13,8 +13,7 @@ loudness targets and the `ffmpeg` commands are in `references/audio-formats.md`.
 
 ## Before anything: the ImagineArt tools
 
-If `generate_speech` is not available in this conversation, tell the user to run `npx imagineart` to
-connect ImagineArt, then stop.
+If `generate_speech` is not available in this conversation, tell the user to connect ImagineArt: sign in to the ImagineArt plugin's connection (in Antigravity, `/plugin`, expand imagineart, Sign in; in Claude Code, `/mcp`), or install the ImagineArt plugin from their agent's marketplace, then stop.
 
 ## Pick the job from the request
 

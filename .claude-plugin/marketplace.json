@@ -9,7 +9,7 @@
       "name": "imagineart",
       "source": "./",
       "description": "Social content, ads, brand kits, AI-answer visibility, quick edits, stories, short dramas, animation, music and voice, explainers, video remixes and flow canvases, made with the ImagineArt MCP.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "skills": [
         "./skills/social-plan",
         "./skills/social",

@@ -1,8 +1,8 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: store-screenshots
 description: |
-  Make App Store and Google Play screenshots from the app's real screens: each screen framed on a background made with ImagineArt, one short headline set exactly, exported at the sizes each store accepts and saved with clear names. Use when: "app store screenshots", "play store screenshots", "store listing images", "screenshots with captions", "feature graphic". NOT for: the app icon (use app-icons), a landing page image (use hero-images), ads or social posts (use ads-create or social).
+  Make App Store and Google Play screenshots from the app's real screens: each screen framed on a background made with ImagineArt, one short headline set exactly, exported at the sizes each store accepts and saved with clear names. Use when: "app store screenshots", "play store screenshots", "store listing images", "screenshots with captions", "feature graphic". NOT for: the app icon (use app-icons), a landing page image (use hero-images), ads or social posts (use ads-create or social). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # Store screenshots
@@ -14,8 +14,7 @@ show the real app. Follow `references/imagineart-tools.md` for every hand-off; s
 
 ## Before anything: the ImagineArt tools
 
-If `generate_image` is not available in this conversation, tell the user to run `npx imagineart` to connect
-ImagineArt, then stop.
+If `generate_image` is not available in this conversation, tell the user to connect ImagineArt: sign in to the ImagineArt plugin's connection (in Antigravity, `/plugin`, expand imagineart, Sign in; in Claude Code, `/mcp`), or install the ImagineArt plugin from their agent's marketplace, then stop.
 
 ## 1. Gather the screens, then ask only what is missing
 

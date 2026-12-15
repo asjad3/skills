@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "imagineart",
   "displayName": "ImagineArt",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Generate app icons, hero images, game sprites, store screenshots, video loops, voiceovers and sound effects in Antigravity with ImagineArt.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Make an app icon for this project in every size iOS and Android need",
-    "Generate hero images for this landing page that match its palette",
-    "Create a voiceover for my demo video from this script"
+    "Make an app icon for this project with ImagineArt, in every size iOS and Android need",
+    "Generate hero images for this landing page with ImagineArt that match its palette",
+    "Create a voiceover for my demo video from this script with ImagineArt"
   ],
   "author": {
     "name": "ImagineArt",

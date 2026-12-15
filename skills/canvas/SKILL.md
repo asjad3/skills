@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: canvas
 description: |
   Work on an ImagineArt flow canvas page from a code environment: start the canvas runtime with a pickup code, read the page as JSON, and add, change, connect, delete and run nodes. Use when: "edit my flow", "add nodes to my canvas", "open in agent", "wire up this workflow", "answer the comments on my flow". NOT for: only viewing a page, or single images and videos outside a flow.

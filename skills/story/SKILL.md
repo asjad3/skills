@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: story
 description: |
   Plan and make stories with ImagineArt where characters, places and look stay the same: a story bible and character sheets, a storyboard shot as clips, or a picture book or comic. Use when: "keep this character consistent", "character sheet", "turnaround", "storyboard", "animated short", "music video", "picture book", "comic", "next episode". NOT for: a vertical short drama series (use short-drama), a reel (use social), an ad (use ads-create), or an explainer (use explain).

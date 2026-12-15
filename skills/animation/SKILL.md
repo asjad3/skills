@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: animation
 description: |
   Bring something that exists to life with ImagineArt: animate a photo into a living portrait, make a motion design film for a product, app, place or brand from one photo, put a person into a reference clip, make a still speak, or reveal a logo or product. Use when: "animate this", "make it move", "living portrait", "put me in this dance", "make them talk", "spin my logo", "product turntable". NOT for: a film, series or drama (use story or short-drama), or a reel or TikTok (use social).

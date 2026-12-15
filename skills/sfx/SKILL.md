@@ -1,8 +1,8 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: sfx
 description: |
-  Make sound effects for an app or game with ImagineArt: UI clicks, alerts, pickups, hits, footsteps and seamless ambience loops, one clean sound per file, trimmed, levelled and converted to the project's format with names the code can use. Use when: "sound effects for my game", "button click sound", "notification sound", "ambience loop", "footsteps", "UI sounds". NOT for: music or a soundtrack (use sound), voice lines (use voiceover), a sound mixed into a video (use sound or sabre).
+  Make sound effects for an app or game with ImagineArt: UI clicks, alerts, pickups, hits, footsteps and seamless ambience loops, one clean sound per file, trimmed, levelled and converted to the project's format with names the code can use. Use when: "sound effects for my game", "button click sound", "notification sound", "ambience loop", "footsteps", "UI sounds". NOT for: music or a soundtrack (use sound), voice lines (use voiceover), a sound mixed into a video (use sound or sabre). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # Sound effects
@@ -13,8 +13,7 @@ Follow `references/imagineart-tools.md` for every hand-off; formats, levels and 
 
 ## Before anything: the ImagineArt tools
 
-If `generate_sound_effect` is not available in this conversation, tell the user to run `npx imagineart` to
-connect ImagineArt, then stop.
+If `generate_sound_effect` is not available in this conversation, tell the user to connect ImagineArt: sign in to the ImagineArt plugin's connection (in Antigravity, `/plugin`, expand imagineart, Sign in; in Claude Code, `/mcp`), or install the ImagineArt plugin from their agent's marketplace, then stop.
 
 ## 1. Read the project, then ask only what is missing
 

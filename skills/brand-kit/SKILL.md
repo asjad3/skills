@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 name: brand-kit
 description: |
   Build a brand kit with ImagineArt: a measured voice, a contrast-checked palette, type, logo rules, a logo, and a brand prompt block every later visual reuses. Use when: "brand kit", "brand guidelines", "brand voice", "palette", "make us a logo", "help with our brand". NOT for: visibility in AI answers or landing pages (use brand-visibility), or posts and ads (use social or ads-create).
