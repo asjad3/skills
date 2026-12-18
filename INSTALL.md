@@ -68,6 +68,8 @@ cd skills
 
 The script detects Claude Code, Cursor or Codex (override with `--host <agent>`), symlinks each skill into place and prints how to connect the MCP. Idempotent.
 
+On Windows (Git Bash), symlinks need Developer Mode. Without it, the script copies each skill instead, and running `./setup` again after `git pull` replaces the copies with the new version.
+
 ## Verify
 
 In your agent, ask:

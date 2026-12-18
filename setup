@@ -108,6 +108,28 @@ ok "Target install path: $TARGET_DIR/<skill-name>"
 echo
 
 # ─── Step 1: Install skills ─────────────────────────────────
+# Windows only allows symlinks with Developer Mode on, and Git Bash's plain `ln -s` then copies
+# without saying so. A copy can't follow `git pull`, so copies made here carry this marker and
+# are replaced on every run.
+COPY_MARKER=".imagineart-setup-copy"
+copied=0
+
+# Symlinks src to dst, or copies it when symlinks aren't allowed. dst must not exist.
+install_skill() {
+  local skill="$1" src="$2" dst="$3"
+  # nativestrict: on Windows, make a real symlink or fail, never a silent copy. Ignored elsewhere.
+  if MSYS=winsymlinks:nativestrict CYGWIN=winsymlinks:nativestrict ln -s "$src" "$dst" 2>/dev/null && [ -L "$dst" ]; then
+    ok "$skill symlinked"
+    return
+  fi
+  rm -rf "$dst"
+  mkdir "$dst"
+  : > "$dst/$COPY_MARKER"
+  cp -R "$src/." "$dst"
+  copied=1
+  ok "$skill copied"
+}
+
 mkdir -p "$TARGET_DIR"
 for skill in "${SKILLS[@]}"; do
   src="$REPO_DIR/skills/$skill"
@@ -122,16 +144,21 @@ for skill in "${SKILLS[@]}"; do
     else
       info "$skill: replacing stale symlink"
       rm "$dst"
-      ln -s "$src" "$dst"
-      ok "$skill symlinked"
+      install_skill "$skill" "$src" "$dst"
     fi
+  elif [ -f "$dst/$COPY_MARKER" ]; then
+    rm -rf "$dst"
+    install_skill "$skill" "$src" "$dst"
   elif [ -e "$dst" ]; then
-    warn "$dst exists but is not a symlink to $src — leaving alone."
+    warn "$dst exists but is not a symlink to $src — leaving alone. Delete it and run ./setup again to install this skill."
   else
-    ln -s "$src" "$dst"
-    ok "$skill symlinked"
+    install_skill "$skill" "$src" "$dst"
   fi
 done
+if [ "$copied" -eq 1 ]; then
+  warn "Symlinks aren't allowed here (on Windows, turn on Developer Mode), so skills were copied."
+  warn "After each git pull, run ./setup again to update the copies."
+fi
 echo
 
 # ─── Step 2: Verify ─────────────────────────────────────────
