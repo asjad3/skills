@@ -34,7 +34,7 @@ ImagineArt Skills is the official skill pack for the [ImagineArt MCP](https://ww
 /imagineart:make-asset make a thumbnail for my video about sourdough starters
 ```
 
-The agent shows the plan and the credit cost, then makes the image once you say yes.
+It picks the right model and makes the image. For batches, video or music, it tells you the credit cost first.
 
 ## Install
 
