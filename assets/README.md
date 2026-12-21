@@ -7,9 +7,10 @@ Brand and demo assets for the repo. Not loaded by skills at runtime: only for th
 | File | Used by | Notes |
 |---|---|---|
 | `logo.png` | `.codex-plugin/plugin.json` (`composerIcon`, `logo`), `.cursor-plugin/plugin.json` (`logo`) | The imagine-art GitHub organization avatar, 400×400 PNG |
-| `banner.png` | `README.md` top, GitHub social preview | 1280×640: the game-sprites knight in the forest level, with the install command |
+| `banner.png` | GitHub social preview | 1280×640: the game-sprites knight in the forest level, with the install command |
 | `demo.gif` | `README.md` top | The knight running, jumping, attacking and collecting coins in the forest level; every sprite, layer, the coin and the icon made with the game-sprites and app-icons skills. 960×540, 9.3 s, 4.4 MB |
-| `examples/` | `README.md` Examples | One real output per developer skill (app-icons, hero-images, game-sprites, store-screenshots, video-loops, voiceover, sfx) |
+| `examples/` | `README.md` See it work (full-size links) | One real output per developer skill (app-icons, hero-images, game-sprites, store-screenshots, video-loops, voiceover, sfx) |
+| `gallery/` | `README.md` See it work | 720×405 tiles of the files in `examples/` on a dark card, so the grid lines up; the two sound tiles are waveforms drawn from the MP3s |
 
 ## Conventions
 
