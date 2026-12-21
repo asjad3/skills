@@ -50,6 +50,11 @@ while [ $# -gt 0 ]; do
       TARGET_OVERRIDE="$1"
       shift
       ;;
+    --target-dir=*)
+      TARGET_OVERRIDE="${1#--target-dir=}"
+      [ -n "$TARGET_OVERRIDE" ] || { err "--target-dir requires a directory"; exit 1; }
+      shift
+      ;;
     --help|-h)
       cat <<EOF
 Usage: ./setup [options]
