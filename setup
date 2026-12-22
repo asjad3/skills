@@ -32,21 +32,26 @@ echo
 # ─── Parse flags ────────────────────────────────────────────
 HOST_OVERRIDE=""
 TARGET_OVERRIDE=""
+# A missing or empty value, such as --host= or --target-dir "", stops the script.
+# Without this check it would quietly use the default folder instead of the one asked for.
+need_host()   { [ -n "$1" ] || { err "--host requires a value: claude | cursor | codex"; exit 1; }; }
+need_target() { [ -n "$1" ] || { err "--target-dir requires a directory"; exit 1; }; }
 while [ $# -gt 0 ]; do
   case "$1" in
     --host)
       shift
-      [ $# -eq 0 ] && { err "--host requires a value: claude | cursor | codex"; exit 1; }
+      need_host "${1:-}"
       HOST_OVERRIDE="$1"
       shift
       ;;
     --host=*)
       HOST_OVERRIDE="${1#--host=}"
+      need_host "$HOST_OVERRIDE"
       shift
       ;;
     --target-dir)
       shift
-      [ $# -eq 0 ] && { err "--target-dir requires a directory"; exit 1; }
+      need_target "${1:-}"
       TARGET_OVERRIDE="$1"
       shift
       ;;
@@ -69,9 +74,12 @@ Idempotent: safe to run multiple times.
 EOF
       exit 0
       ;;
+    # Stop on anything we do not know. Before, an unknown flag was only a warning and the
+    # install went on, so a typo such as --hots cursor put the skills into another agent's folder.
     *)
-      warn "Unknown flag: $1"
-      shift
+      err "Unknown option: $1"
+      info "Run ./setup --help to see the options."
+      exit 1
       ;;
   esac
 done
