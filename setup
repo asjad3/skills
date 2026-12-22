@@ -102,9 +102,12 @@ case "$HOST" in
   cursor)  TARGET_DIR="$HOME/.cursor/skills" ;;
   codex)   TARGET_DIR="$HOME/.agents/skills" ;;
   unknown)
-    warn "Could not auto-detect agent host."
-    info "Re-run with --host <claude|cursor|codex>, or copy skills/<name> into your agent's skills directory."
-    exit 1
+    # With --target-dir there is nothing to detect: the folder is already chosen.
+    if [ -z "$TARGET_OVERRIDE" ]; then
+      warn "Could not auto-detect agent host."
+      info "Re-run with --host <claude|cursor|codex>, or copy skills/<name> into your agent's skills directory."
+      exit 1
+    fi
     ;;
   *)
     err "Unknown host: $HOST"
@@ -199,6 +202,7 @@ case "$HOST" in
   claude) echo "    claude mcp add --transport http imagineart $MCP_URL   (then /mcp to sign in)" ;;
   codex)  echo "    codex mcp add imagineart --url $MCP_URL" ;;
   cursor) echo "    add \"imagineart\": { \"type\": \"http\", \"url\": \"$MCP_URL\" } under mcpServers in ~/.cursor/mcp.json" ;;
+  *)      echo "    add $MCP_URL as an HTTP MCP server in your agent's settings" ;;
 esac
 echo
 
