@@ -16,6 +16,13 @@ These skills ship in this repo:
 - **`explain`**: infographics, diagrams, slide visuals, lessons and explainer videos
 - **`sabre`**: a reference edit remixed with the user as the star
 - **`canvas`**: an agent working on an ImagineArt flow canvas page
+- **`app-icons`**: an app icon set in every size for iOS, Android, Google Play, the favicon and a PWA
+- **`hero-images`**: landing page hero, section and social preview images, wired into the code
+- **`game-sprites`**: consistent game characters, sprite sheets, items and seamless tiles
+- **`store-screenshots`**: App Store and Play Store screenshots from the app's real screens
+- **`voiceover`**: voiceover from a script, one file per line
+- **`sfx`**: UI and game sound effects and ambience loops
+- **`video-loops`**: seamless background video loops with a poster
 
 They chain: `brand-kit` writes the brand prompt block the social, ads and make skills reuse. `story` builds the bible `short-drama` shoots from. `sound` scores what `story`, `explain` and `social` make.
 
@@ -29,7 +36,7 @@ The skills drive the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-ski
 | Codex | `codex mcp add imagineart --url https://mcp.imagine.art` |
 | Cursor | add `"imagineart": { "type": "http", "url": "https://mcp.imagine.art" }` under `mcpServers` in `~/.cursor/mcp.json` |
 
-`sabre` also uses `ffmpeg` locally when it can, and `canvas` needs Node 22 or newer.
+`voiceover`, `sfx` and `video-loops` need `ffmpeg` and `ffprobe` installed. `sabre` also uses `ffmpeg` locally when it can, and `canvas` needs Node 22 or newer.
 
 ## Option 1: `npx skills` (recommended, cross-agent)
 
