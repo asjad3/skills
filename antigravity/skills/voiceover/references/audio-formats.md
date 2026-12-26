@@ -64,7 +64,15 @@ G=$(python3 -c "print(round(-6 - ($P), 1))")
 ffmpeg -v error -i in.mp3 -af "volume=${G}dB,silenceremove=start_periods=1:start_threshold=-60dB:detection=peak,areverse,afade=t=in:d=0.02,areverse" -ar 44100 -ac 1 -c:a libmp3lame -b:a 160k ui_tap_01.mp3
 ```
 
-**Loops**: level with `loudnorm` (ambience target from the table), no trimming and no fades.
+**Loops** (one fixed gain for the whole file, to the ambience target, with no trimming and no fades).
+Do not run `loudnorm` as the filter here: it changes the gain over time, so the end no longer matches the
+start and the loop jumps each time it repeats.
+
+```bash
+M=$(ffmpeg -hide_banner -i in.mp3 -af loudnorm=print_format=summary -f null - 2>&1 | awk '/Input Integrated/{i=$3} /Input True Peak/{p=$4} END{print i, p}')
+G=$(python3 -c "i, p = map(float, '$M'.split()); print(round(min(-26 - i, -3 - p), 1))")
+ffmpeg -v error -i in.mp3 -af "volume=${G}dB" -ar 44100 -c:a libmp3lame -b:a 160k amb_loop.mp3
+```
 
 Other encoders: OGG Vorbis `-c:a libvorbis -q:a 5`, Opus `-c:a libopus -b:a 96k`, AAC `-c:a aac -b:a 160k`
 (`.m4a`), WAV `-c:a pcm_s16le`. Many `ffmpeg` builds lack `libvorbis` ("Unknown encoder"): then use Opus
