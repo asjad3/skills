@@ -40,7 +40,8 @@ for w in words:
         lines[-1] = trial
     else:
         lines.append(w)
-assert len(lines) <= 2, "headline too long for two lines: shorten it"
+fits = all(draw.textlength(line, font=font) <= W * 0.9 for line in lines)   # one long word can be too wide
+assert len(lines) <= 2 and fits, "headline does not fit on two lines: shorten it"
 y = int(H * 0.07)
 for line in lines:
     draw.text((W / 2, y), line, font=font, fill="white", anchor="mt")
