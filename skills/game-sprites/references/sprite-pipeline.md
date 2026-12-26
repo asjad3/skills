@@ -41,15 +41,19 @@ Key out the flat background colour, then crop every frame to the same box so the
 With Python and Pillow:
 
 ```python
+# key.py <frames folder> <output folder>
 from PIL import Image
-import sys, glob
+import sys, glob, os
 
-key, tol = (255, 0, 255), 60          # key colour and tolerance
+key, tol = (255, 0, 255), 60          # key colour (green: (0, 255, 0)) and tolerance
 
 def keyed(r, g, b):
     near = abs(r-key[0]) + abs(g-key[1]) + abs(b-key[2]) < tol
-    # edge pixels blended with magenta: red and blue both well above green
-    spill = key == (255, 0, 255) and min(r, b) - g > 50 and min(r, b) > 110
+    # edge and off-shade pixels: the key's channels well above the others
+    if key == (255, 0, 255):
+        spill = min(r, b) - g > 50 and min(r, b) > 110
+    else:
+        spill = key == (0, 255, 0) and min(g - r, g - b) > 50
     return near or spill
 
 paths = sorted(glob.glob(sys.argv[1] + "/*.png"))
@@ -59,6 +63,8 @@ for p in paths:
     im.putdata([(r, g, b, 0 if keyed(r, g, b) else a) for r, g, b, a in im.getdata()])
     frames.append(im)
 boxes = [f.getbbox() for f in frames if f.getbbox()]
+assert boxes, "nothing to crop: no PNG files in the folder, or keying removed every pixel"
+os.makedirs(sys.argv[2], exist_ok=True)
 box = (min(b[0] for b in boxes), min(b[1] for b in boxes),
        max(b[2] for b in boxes), max(b[3] for b in boxes))   # one box for all frames
 for i, f in enumerate(frames):
@@ -66,7 +72,7 @@ for i, f in enumerate(frames):
 ```
 
 The shared box keeps the feet on the same line (bottom anchor) and the body centred. The `spill` test
-removes the pink edge pixels a magenta key leaves; for a green key, test `min(g - r, g - b) > 50` instead.
+removes the pink edge pixels a magenta key leaves, or the green ones when `key` is (0, 255, 0).
 Look at the result on a checkerboard at 4x or more: if a fringe remains, raise `tol`, or run
 `remove_background` on that one image (a generation: ask). Purple or pink parts of the character are why
 the key colour must not appear in it.
