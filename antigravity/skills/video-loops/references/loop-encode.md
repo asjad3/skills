@@ -11,11 +11,11 @@ How a generated clip becomes a seamless, small background loop, with commands te
 
 ## Make it seamless
 
-Crossfade the clip's end into its start. With clip length `D` seconds and fade `F` (1 second; 0.5 for a
-4-second clip), the loop is `D - F` seconds and its last frame flows into its first:
+Crossfade the clip's end into its start. With `D` seconds of video (not the file's length, which a longer
+audio track stretches) and fade `F` (1 second; 0.5 for a 4-second clip), the loop is `D - F` seconds and its last frame flows into its first:
 
 ```bash
-D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 clip.mp4)
+D=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 clip.mp4)
 F=1
 O=$(python3 -c "print(round($D - 2*$F, 3))")
 ffmpeg -v error -i clip.mp4 -filter_complex \
@@ -31,8 +31,8 @@ Compare the last and first frames, and two neighbouring frames from the middle, 
 identical). The seam should score about the same as the neighbours:
 
 ```bash
-ffmpeg -v error -sseof -0.05 -i loop-master.mp4 -frames:v 1 seam-last.png
-ffmpeg -v error -i loop-master.mp4 -frames:v 1 seam-first.png
+ffmpeg -v error -y -sseof -0.5 -i loop-master.mp4 -update 1 seam-last.png
+ffmpeg -v error -y -i loop-master.mp4 -frames:v 1 seam-first.png
 ffmpeg -i seam-first.png -i seam-last.png -lavfi ssim -f null - 2>&1 | grep -o "All:[0-9.]*"
 ```
 
